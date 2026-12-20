@@ -4,6 +4,6 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Twinfold.App.MainWindow"
-        Title="Twinfold.App">
-    Welcome to Avalonia!
+        Title="Twinfold">
+    Hello from Twinfold!
 </Window>
