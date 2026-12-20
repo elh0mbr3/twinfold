@@ -12,3 +12,6 @@ target_include_directories(twinfold_core PUBLIC include)
 
 add_executable(organiser cli/main.cpp)
 target_link_libraries(organiser PRIVATE twinfold_core)
+
+add_library(twinfold SHARED src/c_api.cpp)
+target_link_libraries(twinfold PRIVATE twinfold_core)
