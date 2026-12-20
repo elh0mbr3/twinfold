@@ -14,3 +14,7 @@ build/
 
 # Test folder
 test/
+
+# .NET build output
+bin/
+obj/

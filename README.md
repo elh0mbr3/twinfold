@@ -14,17 +14,19 @@ A command-line tool written in C++17 that sorts the files in a folder into subfo
 
 ## Building
 
-You need a C++17 compiler, such as clang++ or g++.
+You need CMake 3.16+, a C++17 compiler (clang++ or g++) and the .NET 11 SDK.
 
 ```sh
-./build.sh
+./build.sh                                # C++ core and CLI
+dotnet run --project src/Twinfold.App     # desktop app
 ```
 
 ## Usage
 
 ```sh
-./organiser <folder>               # sort the files in <folder>
-./organiser <folder> --view-only   # preview without moving anything
+./build/organiser <folder>               # sort the files in <folder>
+./build/organiser <folder> --view-only   # preview without moving anything
+```
 ```
 
 ## License
