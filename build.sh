@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
 
-clang++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o organiser
+cmake -S . -B build
+cmake --build build
 echo "BUILD OK"
