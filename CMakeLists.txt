@@ -7,4 +7,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic)
 
-add_executable(organiser main.cpp)
+add_library(twinfold_core STATIC src/organise.cpp)
+target_include_directories(twinfold_core PUBLIC include)
+
+add_executable(organiser cli/main.cpp)
+target_link_libraries(organiser PRIVATE twinfold_core)
