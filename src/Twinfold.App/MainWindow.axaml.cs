@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
@@ -13,6 +14,8 @@ public partial class MainWindow : Window
 
     private void OnShowVersionClick(object? sender, RoutedEventArgs e)
     {
-        ResultText.Text = "The Button was clicked!";
+        IntPtr pointer = NativeMethods.tf_version();
+        string? version = Marshal.PtrToStringUTF8(pointer);
+        ResultText.Text = $"Twinfold core version: {version}";
     }
 }
