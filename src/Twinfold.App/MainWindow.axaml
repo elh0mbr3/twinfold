@@ -5,5 +5,9 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Twinfold.App.MainWindow"
         Title="Twinfold">
-    Hello from Twinfold!
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Hello from Twinfold!"/>
+        <Button Content="Show version" Click="OnShowVersionClick"/>
+        <TextBlock x:Name="ResultText"/>
+    </StackPanel>
 </Window>
