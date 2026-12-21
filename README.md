@@ -1,8 +1,8 @@
-# File Organiser
+# Twinfold
 
-A command-line tool written in C++17 that sorts the files in a folder into subfolders by type, such as Documents, Images and Archives.
+A file organiser with a C++ core and a C# desktop app. It sorts the files in a folder into subfolders by type, such as Documents, Images and Archives.
 
-> Work in progress. Features are being added step by step.
+> Work in progress. Features are being added step by step: the command-line tool works today, and the Avalonia desktop app is just starting.
 
 ## Features
 
@@ -26,7 +26,6 @@ dotnet run --project src/Twinfold.App     # desktop app
 ```sh
 ./build/organiser <folder>               # sort the files in <folder>
 ./build/organiser <folder> --view-only   # preview without moving anything
-```
 ```
 
 ## License
