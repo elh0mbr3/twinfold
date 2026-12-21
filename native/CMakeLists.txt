@@ -15,3 +15,6 @@ target_link_libraries(organiser PRIVATE twinfold_core)
 
 add_library(twinfold SHARED src/c_api.cpp)
 target_link_libraries(twinfold PRIVATE twinfold_core)
+
+target_compile_definitions(twinfold PRIVATE TWINFOLD_BUILDING_DLL)
+set_target_properties(twinfold PROPERTIES CXX_VISIBILITY_PRESET hidden)
