@@ -49,4 +49,51 @@ namespace twinfold {
         std::string name = file.filename().string();
         return !name.empty() && name[0] == '.';
     }
+
+    Plan planOrganise(const fs::path &root, std::error_code &ec) {
+        Plan plan;
+        plan.root = root;
+
+        fs::directory_iterator folder(root, ec);
+
+        if (ec) {
+            return plan;
+        }
+
+        for (const auto &entry : folder) {
+            if (entry.is_regular_file() && !isHidden(entry.path())) {
+                fs::path target = root / categoryFor(entry.path());
+                fs::path destination = uniqueDestination(target, entry.path());
+                plan.moves.push_back({entry.path(), destination});
+            }
+        }
+
+        return plan;
+    }
+
+    ApplyResult applyPlan(const Plan &plan) {
+        ApplyResult result;
+
+        for (const Move &move : plan.moves) {
+            std::error_code ec;
+
+            if (fs::exists(move.to, ec)) {
+                ec = std::make_error_code(std::errc::file_exists);
+            }
+            if (!ec) {
+                fs::create_directories(move.to.parent_path(), ec);
+            }
+            if (!ec) {
+                moveFile(move.from, move.to, ec);
+            }
+
+            if (ec) {
+                result.failures.push_back({move, ec});
+            } else {
+                result.moved++;
+            }
+        }
+
+        return result;
+    }
 }
